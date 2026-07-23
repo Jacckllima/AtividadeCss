@@ -4,131 +4,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>Nara Beauty — Skincare Premium e Luminous Glow</title>
+    <!-- Google Fonts: Playfair Display para títulos luxuosos e Plus Jakarta Sans para leitura confortável -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones modernos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <title>Site questão 02</title>
+    <!-- Link para a folha de estilos principal -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <h1>Nara Beauty</h1>
-        <nav class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Cabeçalho Fixo Premium -->
+    <header id="site-header">
+        <a href="#" class="logo" id="logo-link">
+            <h1>Nara Beauty</h1>
+        </a>
+        <nav class="nav-menu" id="nav-menu">
+            <ul>
+                <li><a href="#hero" class="nav-link active">Início</a></li>
+                <li><a href="#bestsellers" class="nav-link">Produtos</a></li>
+                <li><a href="#promocao" class="nav-link">Oferta Especial</a></li>
+                <li><a href="#loved" class="nav-link">Depoimentos</a></li>
+            </ul>
         </nav>
+        <div class="header-actions">
+            <!-- Botão de Carrinho com Badge Dinâmico -->
+            <button id="cart-toggle" class="header-action-btn" aria-label="Abrir Carrinho">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-badge" class="cart-badge">0</span>
+            </button>
+            <!-- Menu Hambúrguer -->
+            <button id="hamburger-menu" class="hamburger-btn" aria-label="Menu de Navegação">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
+
     <main>
-        <section class="hero">
-            <figure>
-                <img src="img/Capa.jpg" alt="Capa do site Nara Beauty">
-            </figure>
-            <hgroup>
-                <h2>Beauty that Begins with You</h2>
-                <p>Premium skincare designed to bring out your most luminous self</p>
-                <button type="button">Shop the Collection</button>
-            </hgroup>
-        </section>
-        <section class="bestsellers">
-            <h1>Our Bestsellers</h1>
-            <div class="card">
-                <article class="product-card">
-                    <img src="img/card1.jpg" alt="">
-                    <h3>Radiance Renewal Serum</h3>
-                    <p>For a deep glow and smooth renewal</p>
-                    <button type="submit">Add to cart</button>
-                </article>
-                <article class="product-card">
-                    <img src="img/card2.jpg" alt="">
-                    <h3>HydroSilk Moisturizer</h3>
-                    <p>Hydrating formula for silky, balanced skin</p>
-                    <button type="submit">Add to cart</button>
-                </article>
-                <article class="product-card">
-                    <img src="img/card3.jpg" alt="">
-                    <h3>Velvet Lip Nectar</h3>
-                    <p>Soft tint with long-lasting moisture.</p>
-                    <button type="submit">Add to cart</button>
-                </article>
-                <article class="product-card">
-                    <img src="img/card4.jpg" alt="">
-                    <h3>Botanic Cleanse Gel</h3>
-                    <p>Gentle botanical blend for fresh, clean skin</p>
-                    <button type="submit">Add to cart</button>
-                </article>
+        <!-- Hero Section Redesenhada -->
+        <section class="hero" id="hero">
+            <div class="hero-image-container">
+                <img src="img/Capa.jpg" alt="Mulher com pele radiante - Nara Beauty" class="hero-img">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h2>A beleza que começa com você</h2>
+                <p>Skincare premium formulado para revelar a sua versão mais luminosa, natural e saudável.</p>
+                <a href="#bestsellers" class="btn-primary">Conhecer Coleção</a>
             </div>
         </section>
-        <section class="promocao">
-            <div class="promo-text">
-                <h2>Spring Beauty Sale Up to 40% OFF</h2>
-                <p>Fresh formulas. Soft hues. Skin that glows like spring morning</p>
-                <button type="submit">Shop Now</button>
-                <p>Brighten your beauty routine with colors inspired by blooming gardens and mornings full of light.</p>
-            </div>
-            <figure class="promo-img">
-                <img src="img/ColourPop®_ Shop Bold Lipstick & Lip Stains.jpg" alt="">
-            </figure>
-        </section>
-        <section class="loved-section">
-            <div class="container">
-                <article class="loved">
-                    <h2>Loved by Thousands</h2>
-                    <p><strong>Real results, real glow</strong></p>
-                    <p>★★★★★</p>
-                    <p>"My skin has never looked this fresh. The serum is perfect!" — Taylor M.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+
+        <!-- Seção Bestsellers -->
+        <section class="bestsellers" id="bestsellers">
+            <h2 class="section-title">Nossos Bestsellers</h2>
+            <p class="section-subtitle">Os favoritos da nossa comunidade para um glow natural e incomparável</p>
+            <div class="card-grid">
+                <!-- Produto 1 -->
+                <article class="product-card" data-id="1" data-name="Radiance Renewal Serum" data-price="58.00" data-img="img/card1.jpg">
+                    <div class="product-img-wrapper">
+                        <img src="img/card1.jpg" alt="Radiance Renewal Serum">
+                        <div class="product-quick-view">Visualizar Detalhes</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Radiance Renewal Serum</h3>
+                        <p>Brilho profundo, textura macia e renovação celular intensa.</p>
+                        <div class="product-price-row">
+                            <span class="price">$58.00</span>
+                            <button type="button" class="btn-add-to-cart">Adicionar</button>
+                        </div>
                     </div>
                 </article>
-                <article class="ready">
-                    <h2>Ready to glow like never before?</h2>
-                    <p>
-                        Join thousands who've transformed their skincare routine with clean, effective, and feel-good
-                        formulas — made for real skin.
-                        Explore the collection and find your new daily essentials.
-                    </p>
+
+                <!-- Produto 2 -->
+                <article class="product-card" data-id="2" data-name="HydroSilk Moisturizer" data-price="42.00" data-img="img/card2.jpg">
+                    <div class="product-img-wrapper">
+                        <img src="img/card2.jpg" alt="HydroSilk Moisturizer">
+                        <div class="product-quick-view">Visualizar Detalhes</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>HydroSilk Moisturizer</h3>
+                        <p>Hidratação sedosa, leve e perfeitamente equilibrada.</p>
+                        <div class="product-price-row">
+                            <span class="price">$42.00</span>
+                            <button type="button" class="btn-add-to-cart">Adicionar</button>
+                        </div>
+                    </div>
                 </article>
+
+                <!-- Produto 3 -->
+                <article class="product-card" data-id="3" data-name="Velvet Lip Nectar" data-price="24.00" data-img="img/card3.jpg">
+                    <div class="product-img-wrapper">
+                        <img src="img/card3.jpg" alt="Velvet Lip Nectar">
+                        <div class="product-quick-view">Visualizar Detalhes</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Velvet Lip Nectar</h3>
+                        <p>Brilho labial nutritivo com hidratação ultra duradoura.</p>
+                        <div class="product-price-row">
+                            <span class="price">$24.00</span>
+                            <button type="button" class="btn-add-to-cart">Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Produto 4 -->
+                <article class="product-card" data-id="4" data-name="Botanic Cleanse Gel" data-price="32.00" data-img="img/card4.jpg">
+                    <div class="product-img-wrapper">
+                        <img src="img/card4.jpg" alt="Botanic Cleanse Gel">
+                        <div class="product-quick-view">Visualizar Detalhes</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Botanic Cleanse Gel</h3>
+                        <p>Limpeza botânica suave para uma pele fresca e purificada.</p>
+                        <div class="product-price-row">
+                            <span class="price">$32.00</span>
+                            <button type="button" class="btn-add-to-cart">Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção Promocional Editorial -->
+        <section class="promocao" id="promocao">
+            <div class="promo-container">
+                <div class="promo-text">
+                    <span class="promo-badge">Oferta de Primavera</span>
+                    <h2>Spring Beauty Sale Até 40% OFF</h2>
+                    <p class="promo-desc">Fórmulas frescas. Texturas macias. Pele radiante como o amanhecer.</p>
+                    <p class="promo-details">Renove a sua rotina de cuidados com cores inspiradas em jardins florescentes e manhãs ensolaradas de primavera.</p>
+                    <a href="#bestsellers" class="btn-secondary">Comprar Agora</a>
+                </div>
+                <div class="promo-img">
+                    <img src="img/ColourPop®_ Shop Bold Lipstick & Lip Stains.jpg" alt="Produtos de batons e maquiagens coloridas - Coleção Primavera">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Depoimentos e Prova Social -->
+        <section class="loved-section" id="loved">
+            <div class="container">
+                <article class="loved-card loved-reviews">
+                    <h2>Amada por Milhares</h2>
+                    <p class="reviews-lead"><strong>Resultados reais, brilho verdadeiro.</strong></p>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Minha pele nunca pareceu tão fresca e uniforme. O sérum de radiância virou meu item indispensável!"
+                    </blockquote>
+                    <cite>— Taylor M.</cite>
+                    <div class="social-icons-wrapper">
+                        <span>Acompanhe-nos:</span>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="loved-card ready-to-glow">
+                    <h2>Pronta para brilhar como nunca?</h2>
+                    <p>
+                        Junte-se a milhares de pessoas que transformaram a saúde da pele com nossas fórmulas limpas, cruelty-free e altamente eficazes. Criadas para abraçar a diversidade da sua pele.
+                    </p>
+                    <p>Explore a coleção e encontre seus novos essenciais diários hoje mesmo.</p>
+                    <a href="#bestsellers" class="btn-link">Ver produtos <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
                 <figure class="image-box">
-                    <img src="img/download (2).jpg" alt="Lotus Flower">
+                    <img src="img/download (2).jpg" alt="Flor de Lótus e Ingredientes Naturais">
                 </figure>
             </div>
         </section>
+
+        <!-- Seção de Newsletter Premium -->
+        <section class="newsletter" id="newsletter">
+            <div class="newsletter-container">
+                <h2>Faça Parte da Nossa Lista VIP</h2>
+                <p>Assine nossa newsletter e ganhe 15% de desconto em sua primeira compra, além de receber em primeira mão dicas de autocuidado e lançamentos exclusivos.</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <div class="input-group">
+                        <input type="email" id="newsletter-email" placeholder="Digite seu melhor e-mail..." required aria-label="E-mail para Newsletter">
+                        <button type="submit" class="btn-submit">Inscrever-se</button>
+                    </div>
+                </form>
+            </div>
+        </section>
     </main>
+
+    <!-- Rodapé Premium -->
     <footer>
         <div class="footer-container">
             <section class="footer-info">
                 <h2>Nora Beauty</h2>
-                <p>123 Bloom Avenue, Rosewood, CA 90210</p>
-                <p>Mon–Fri: 9am–5pm PST</p>
-                <p><strong>Contact:</strong></p>
-                <p>Email: hello@nbsbeauty.com</p>
-                <p>Phone: +1 (555) 012-3436</p>
+                <p class="footer-addr"><i class="fa-solid fa-location-dot"></i> 123 Bloom Avenue, Rosewood, CA 90210</p>
+                <p class="footer-time"><i class="fa-solid fa-clock"></i> Seg–Sex: 9h às 17h PST</p>
+                <div class="footer-contact">
+                    <p><strong>Contato:</strong></p>
+                    <p><a href="mailto:hello@nbsbeauty.com"><i class="fa-solid fa-envelope"></i> hello@nbsbeauty.com</a></p>
+                    <p><a href="tel:+15550123436"><i class="fa-solid fa-phone"></i> +1 (555) 012-3436</a></p>
+                </div>
             </section>
+            
             <nav class="footer-links">
-                <h3>Quick Links:</h3>
+                <h3>Links Rápidos</h3>
                 <ul>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Shop</a></li>
-                    <li><a href="#">FAQs</a></li>
-                    <li><a href="#">Track Your Order</a></li>
-                    <li><a href="#">Returns & Shipping</a></li>
-                    <li><a href="#">Store Policy</a></li>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#bestsellers">Produtos</a></li>
+                    <li><a href="#promocao">Ofertas</a></li>
+                    <li><a href="#loved">Depoimentos</a></li>
+                    <li><a href="#">FAQ & Ajuda</a></li>
+                    <li><a href="#">Trocas e Entregas</a></li>
                 </ul>
             </nav>
+            
             <section class="footer-social">
-                <h3>Follow Us:</h3>
+                <h3>Siga Nara Beauty</h3>
+                <p>Compartilhe seu glow com #NaraBeautyGlow</p>
                 <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </section>
         </div>
-        <p class="footer-copy">© 2025 Nora Beauty — All rights reserved.</p>
+        <div class="footer-copy">
+            <p>© 2025 Nora Beauty — Todos os direitos reservados.</p>
+        </div>
     </footer>
+
+    <!-- GAVETA DO CARRINHO (CART DRAWER) -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <h2>Sua Sacola</h2>
+            <button id="cart-close" class="close-btn" aria-label="Fechar Carrinho">&times;</button>
+        </div>
+        
+        <div id="cart-items" class="cart-items">
+            <!-- Dinâmico pelo JS -->
+            <div class="empty-cart-msg">
+                <i class="fa-solid fa-bag-shopping empty-icon"></i>
+                <p>Sua sacola está vazia.</p>
+                <a href="#bestsellers" class="btn-shop-now" id="cart-empty-shop-btn">Comprar agora</a>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <p class="shipping-info">Frete grátis aplicado a compras acima de $50!</p>
+            <button id="checkout-btn" class="btn-checkout">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <!-- MODAL DE DETALHES DO PRODUTO (PRODUCT DETAILS MODAL) -->
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close-btn" aria-label="Fechar Modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-media">
+                    <img id="modal-img" src="img/card1.jpg" alt="Product Image">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">Radiance Renewal Serum</h2>
+                    <span id="modal-price" class="modal-price">$58.00</span>
+                    
+                    <div class="modal-rating">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="rating-text">5.0 (48 reviews)</span>
+                    </div>
+                    
+                    <p id="modal-desc" class="modal-desc">
+                        A concentrated, lightweight serum that deeply hydrates and revitalizes dull skin, promoting a bright, even complexion.
+                    </p>
+                    
+                    <!-- Abas de Detalhes -->
+                    <div class="modal-tabs">
+                        <div class="tab-buttons">
+                            <button type="button" class="tab-btn active" data-tab="tab-ingredients">Ingredientes</button>
+                            <button type="button" class="tab-btn" data-tab="tab-usage">Como Usar</button>
+                        </div>
+                        <div class="tab-contents">
+                            <div id="tab-ingredients" class="tab-pane active">
+                                <p id="modal-ingredients">10% Niacinamide, Hyaluronic Acid, Organic Rosehip Oil, Licorice Root Extract.</p>
+                            </div>
+                            <div id="tab-usage" class="tab-pane">
+                                <p id="modal-usage">Apply 3-4 drops to clean, dry face and neck morning and night. Gently pat until fully absorbed, followed by your favorite moisturizer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <div class="quantity-selector">
+                            <button type="button" id="modal-qty-minus" class="qty-btn" aria-label="Diminuir quantidade">-</button>
+                            <span id="modal-qty-val" class="qty-val">1</span>
+                            <button type="button" id="modal-qty-plus" class="qty-btn" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                        <button type="button" id="modal-add-to-cart" class="btn-add-modal">Adicionar à Sacola</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Importar o Script principal -->
+    <script src="main.js"></script>
 </body>
+
 </html>
